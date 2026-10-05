@@ -6804,9 +6804,9 @@ contains
        ! In addition, it was noted in COBALTv2 (see Stock et al., 2020) that the proportionality between organic matter
        ! and iron remineralization can lead to iron minima in low oxygen zones where organic remineralization is low.
        ! Since low O2 is actually conducive to solubilizing iron, O2 inhibition of iron remineralization was removed.
-       cobalt%jremin_fedet(i,j,k) = (cobalt%jremin_ndet(i,j,k) + cobalt%jremin_ndet_fast(i,j,k)) * &
+       cobalt%jremin_fedet(i,j,k) = cobalt%jremin_ndet(i,j,k) * &
          (cobalt%k_o2 + max(cobalt%f_o2(i,j,k),cobalt%o2_min))/max(cobalt%f_o2(i,j,k),cobalt%o2_min) / &
-         (cobalt%f_ndet(i,j,k) + cobalt%f_ndet_fast(i,j,k) + epsln) * cobalt%remin_eff_fedet*cobalt%f_fedet(i,j,k)
+         (cobalt%f_ndet(i,j,k) + epsln) * cobalt%remin_eff_fedet*cobalt%f_fedet(i,j,k)
 
        ! Fast-sinking iron detritus remineralizes at the specific rate of the fast-sinking nitrogen pool it
        ! is associated with, so that iron released from tunicate and fish fecal pellets tracks the (much
